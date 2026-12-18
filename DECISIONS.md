@@ -13,6 +13,12 @@ old one. Entry format:
 
 ---
 
+### 2026-12-18 – Add Sicko Mode, a 4-hour grant from the phone
+**Context.** The parent wants a grant longer than an hour: "Sicko Mode", 4 hours.
+**Decision.** AppGate on the phone gets a **Sicko Mode (4 hours)** button. `RemoteProtocol` splits the notification's buttons (`ALLOW_CHOICES`: 15, 30, 60) from the grants a signed command may make (`GRANT_CHOICES`: those plus 240). The 5 pick-a-show minutes now apply to exactly the 1-hour grant, so Sicko Mode is exactly 4 hours.
+**Rejected.** A fourth button on the request notification: Android shows at most three. Swapping one of the three for Sicko Mode: not asked for.
+**Consequence.** A tablet older than 0.6.0 rejects Sicko Mode as an unknown grant, and the phone shows that nothing changed. Update the tablets first. Supersedes: 2026-10-14 (Add the 5 pick-a-show minutes to the 1-hour grant only), only its "60 minutes or more".
+
 ### 2026-10-14 – Show on the update button whether a newer version is out
 **Context.** "Download latest AppGate" looked the same whether or not there was anything new, so the parent couldn't tell whether an update was waiting.
 **Decision.** Each time settings opens, `UpdateCheck` sends a HEAD request to `github.com/.../releases/latest` and reads the version from the `releases/tag/vX.Y.Z` redirect, with no GitHub API or token. The button reads "Update available: X (you have Y)" in bold, "AppGate is up to date (Y)", or the plain label if the check fails. It always stays tappable. The download link moved into `UpdateCheck`, so it is defined once.

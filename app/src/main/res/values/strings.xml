@@ -99,6 +99,7 @@
     <string name="parent_code_invalid">That code isn\'t complete. It has 26 letters and numbers.</string>
     <string name="parent_remove_tablet">Remove this tablet</string>
     <string name="parent_section_time">Video time</string>
+    <string name="parent_sicko_mode">Sicko Mode (4 hours)</string>
     <string name="parent_end_allow">End video time now</string>
     <string name="parent_section_hours">Allowed hours</string>
     <string name="parent_section_tablet">Tablet</string>

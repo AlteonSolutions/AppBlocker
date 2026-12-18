@@ -16,6 +16,10 @@ class GrantPolicyTest {
         assertEquals(now + 30 * minute, GrantPolicy.grantUntil(0L, 30, now))
     }
 
+    @Test fun sickoModeIsExactlyFourHours() {
+        assertEquals(now + 240 * minute, GrantPolicy.grantUntil(0L, RemoteProtocol.SICKO_MODE_MINUTES, now))
+    }
+
     @Test fun shorterGrantNeverCutsALongerOneShort() {
         val running = now + 50 * minute
         assertEquals(running, GrantPolicy.grantUntil(running, 15, now))

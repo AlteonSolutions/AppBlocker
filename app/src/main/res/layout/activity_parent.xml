@@ -28,6 +28,7 @@
                 <Button android:id="@+id/parentAllow30" style="@style/TimeButton" />
                 <Button android:id="@+id/parentAllow60" style="@style/TimeButton" />
             </LinearLayout>
+            <Button android:id="@+id/parentSickoMode" style="@style/RowButton" android:text="@string/parent_sicko_mode" />
             <Button android:id="@+id/parentEndAllow" style="@style/RowButton" android:text="@string/parent_end_allow" />
 
             <TextView style="@style/Section" android:text="@string/parent_section_hours" />

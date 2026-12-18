@@ -48,6 +48,9 @@ class ParentActivity : Activity() {
             button(id).text = getString(R.string.override_start, m)
             button(id).setOnClickListener { send(RemoteProtocol.Command.Allow(m)) }
         }
+        button(R.id.parentSickoMode).setOnClickListener {
+            send(RemoteProtocol.Command.Allow(RemoteProtocol.SICKO_MODE_MINUTES))
+        }
         button(R.id.parentEndAllow).setOnClickListener { send(RemoteProtocol.Command.EndAllow) }
         wireWindow(weekend = false, R.id.parentWeekdayEnabled, R.id.parentWeekdayStart, R.id.parentWeekdayEnd)
         wireWindow(weekend = true, R.id.parentWeekendEnabled, R.id.parentWeekendStart, R.id.parentWeekendEnd)

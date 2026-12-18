@@ -55,7 +55,7 @@ class RemoteProtocolTest {
 
     @Test fun everyCommandRoundTrips() {
         val commands = listOf(
-            Command.Allow(15), Command.Allow(60), Command.EndAllow, Command.LockSettings, Command.SendStatus,
+            Command.Allow(15), Command.Allow(60), Command.Allow(RemoteProtocol.SICKO_MODE_MINUTES), Command.EndAllow, Command.LockSettings, Command.SendStatus,
             Command.SetWindow(weekend = true, window = TimeWindow(true, 9 * 60, 11 * 60)),
             Command.SetWindow(weekend = false, window = TimeWindow(false, 0, 60)),
         )
@@ -118,6 +118,14 @@ class RemoteProtocolTest {
 
     @Test fun approvalForAnOldRequestIsRejected() {
         val result = decode(RemoteProtocol.approvalBody("old", 30), pending = "req1", pendingAt = now)
+        assertTrue(result is Incoming.Rejected)
+    }
+
+    @Test fun sickoModeIsNotANotificationButton() {
+        val result = decode(
+            RemoteProtocol.approvalBody("req1", RemoteProtocol.SICKO_MODE_MINUTES),
+            pending = "req1", pendingAt = now,
+        )
         assertTrue(result is Incoming.Rejected)
     }
 

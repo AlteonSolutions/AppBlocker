@@ -74,7 +74,7 @@ Zero runtime dependencies: framework classes only, no AndroidX, no Play Services
 | `Schedule` / `TimeWindow` | Pure logic: is-open, current closing and next-opening. Unit tested. |
 | `RecheckPolicy` | Pure logic: when the app in front could next become blocked. Unit tested. |
 | `UpdateCheck` | Finds the newest release from GitHub's `releases/latest` redirect and compares it with the installed version, for the update button. Unit tested. |
-| `GrantPolicy` | Pure logic: how long a grant lasts (the minutes asked for, plus 5 to pick a show for the 1-hour grant). Unit tested. |
+| `GrantPolicy` | Pure logic: how long a grant lasts (the minutes asked for, plus 5 to pick a show for the 1-hour grant only). Unit tested. |
 | `PinManager` / `LockoutPolicy` | Salted PBKDF2WithHmacSHA1 (20k iterations) PIN hash; lockout 1, 5, then 15 min after 5, 6, 7+ wrong tries. Policy unit tested. |
 | `PinActivity` | Launcher. Create PIN (enter twice). On a paired tablet, only "ask my phone" shows; three quick taps on the logo reveal the PIN. Then opens settings. |
 | `SettingsActivity` | Not exported; finishes in `onStop` so leaving it re-locks. Setup buttons, app picker dialog, time windows, 30-min override, 5-min Settings pass, change PIN, lock. |
@@ -83,7 +83,7 @@ Zero runtime dependencies: framework classes only, no AndroidX, no Play Services
 | `RemoteProtocol` | Pure logic for remote control: pairing codes, signed commands, request approvals, replay and freshness checks, ntfy JSON. Unit tested. |
 | `NtfyClient` | Publish, stream and poll ntfy topics over plain HTTPS (`java.net`). |
 | `RemoteListener` | Tablet side, inside `GateService`: holds the command subscription open, applies what `RemoteProtocol` accepts, reports status, sends "Ask a parent". |
-| `ParentActivity` | Parent controls on the parent's phone: grant 15/30/60 min, end it, edit hours, lock Settings, pair tablets. |
+| `ParentActivity` | Parent controls on the parent's phone: grant 15/30/60 min or Sicko Mode (4 h), end it, edit hours, lock Settings, pair tablets. |
 
 Why it is built this way (accessibility service over polling, no overlay, no Device Owner, all of
 Settings locked) is in `DECISIONS.md`.
@@ -120,6 +120,8 @@ Then:
   **15 min**, **30 min** and **60 min** buttons. Ignoring it means no (Android allows three buttons).
 - The 60-minute grant includes 5 extra minutes to pick a show, so it unlocks for 65. 15 and 30 are
   exact.
+- **Sicko Mode** in AppGate on the phone unlocks for exactly 4 hours. It isn't on the request
+  notification, which already has Android's three buttons.
 - In AppGate on the phone: allow 15/30/60 minutes, end video time, change weekday and weekend hours,
   lock Android Settings, and see the tablet's current settings. Video apps are still chosen on the tablet.
 - Opening AppGate on a paired tablet shows **Ask my phone to unlock**. The phone gets "<tablet>: open
