@@ -145,7 +145,10 @@ class RemoteListener(context: Context) {
                 nonce,
                 title = context.getString(R.string.remote_request_title, rules.tabletName),
                 message = context.getString(R.string.remote_request_message),
-                buttonLabel = { context.getString(R.string.remote_allow_minutes, it) },
+                buttonLabel = {
+                    if (it == RemoteProtocol.SICKO_MODE_MINUTES) context.getString(R.string.remote_sicko_mode)
+                    else context.getString(R.string.remote_allow_minutes, it)
+                },
             )
             return try {
                 NtfyClient.publishJson(json)

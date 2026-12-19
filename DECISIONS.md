@@ -13,6 +13,12 @@ old one. Entry format:
 
 ---
 
+### 2026-12-19 – Put Sicko Mode on the request notification in place of 15 minutes
+**Context.** Sicko Mode was only in the phone app, because the request notification already had Android's and ntfy's limit of three buttons. The parent wants it on the notification.
+**Decision.** The notification's buttons (`ALLOW_CHOICES`) are 30 min, 60 min and Sicko Mode, the parent's pick. 15 minutes stays a phone-app grant (`GRANT_CHOICES` still has all four).
+**Rejected.** Dropping 30 or 60 instead, or a second notification with a lone Sicko Mode button: the parent chose this layout.
+**Consequence.** A kid's request can't be answered with 15 minutes from the notification; use the phone app for that. A notification from a tablet older than 0.6.1 still shows 15/30/60. Supersedes: 2026-12-18 (Add Sicko Mode, a 4-hour grant from the phone), only its "not on the notification".
+
 ### 2026-12-18 – Add Sicko Mode, a 4-hour grant from the phone
 **Context.** The parent wants a grant longer than an hour: "Sicko Mode", 4 hours.
 **Decision.** AppGate on the phone gets a **Sicko Mode (4 hours)** button. `RemoteProtocol` splits the notification's buttons (`ALLOW_CHOICES`: 15, 30, 60) from the grants a signed command may make (`GRANT_CHOICES`: those plus 240). The 5 pick-a-show minutes now apply to exactly the 1-hour grant, so Sicko Mode is exactly 4 hours.

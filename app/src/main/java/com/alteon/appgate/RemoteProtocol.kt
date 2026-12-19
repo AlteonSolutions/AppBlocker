@@ -24,14 +24,17 @@ object RemoteProtocol {
 
     const val SERVER = "https://ntfy.sh"
 
-    /** The grant buttons. Android notifications allow at most three action buttons. */
-    val ALLOW_CHOICES = listOf(15, 30, 60)
-
-    /** "Sicko Mode": the phone's 4-hour grant. Not in the notification: it already has three buttons. */
+    /** "Sicko Mode": a 4-hour grant. */
     const val SICKO_MODE_MINUTES = 4 * 60
 
+    /**
+     * The request notification's buttons. Android and ntfy allow at most three, so the parent chose
+     * 30, 60 and Sicko Mode; 15 minutes is only in the phone app.
+     */
+    val ALLOW_CHOICES = listOf(30, 60, SICKO_MODE_MINUTES)
+
     /** Every grant a signed command from the phone may make. */
-    val GRANT_CHOICES = ALLOW_CHOICES + SICKO_MODE_MINUTES
+    val GRANT_CHOICES = listOf(15, 30, 60, SICKO_MODE_MINUTES)
 
     /** Accepted clock difference between phone and tablet, and how long a request can be answered. */
     const val MAX_AGE_MS = 10 * 60_000L

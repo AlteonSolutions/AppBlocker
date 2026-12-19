@@ -117,11 +117,11 @@ without it.
 
 Then:
 - On the blocked screen, a kid taps **Ask a parent**. The phone shows "<tablet> wants videos" with
-  **15 min**, **30 min** and **60 min** buttons. Ignoring it means no (Android allows three buttons).
+  **30 min**, **60 min** and **Sicko Mode** buttons. Ignoring it means no (Android allows three
+  buttons, so 15 min is in the phone app only).
 - The 60-minute grant includes 5 extra minutes to pick a show, so it unlocks for 65. 15 and 30 are
   exact.
-- **Sicko Mode** in AppGate on the phone unlocks for exactly 4 hours. It isn't on the request
-  notification, which already has Android's three buttons.
+- **Sicko Mode**, from the notification or AppGate on the phone, unlocks for exactly 4 hours.
 - In AppGate on the phone: allow 15/30/60 minutes, end video time, change weekday and weekend hours,
   lock Android Settings, and see the tablet's current settings. Video apps are still chosen on the tablet.
 - Opening AppGate on a paired tablet shows **Ask my phone to unlock**. The phone gets "<tablet>: open

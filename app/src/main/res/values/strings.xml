@@ -76,6 +76,7 @@
     <string name="remote_request_title">%1$s wants videos</string>
     <string name="remote_request_message">Tap how long to allow. Ignore this to say no.</string>
     <string name="remote_allow_minutes">%1$d min</string>
+    <string name="remote_sicko_mode">Sicko Mode</string>
 
     <string name="unlock_title">Unlock AppGate settings</string>
     <string name="unlock_ask">Ask my phone to unlock</string>

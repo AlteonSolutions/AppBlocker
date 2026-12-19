@@ -121,12 +121,21 @@ class RemoteProtocolTest {
         assertTrue(result is Incoming.Rejected)
     }
 
-    @Test fun sickoModeIsNotANotificationButton() {
+    @Test fun sickoModeIsANotificationButton() {
         val result = decode(
             RemoteProtocol.approvalBody("req1", RemoteProtocol.SICKO_MODE_MINUTES),
             pending = "req1", pendingAt = now,
         )
+        assertEquals(Incoming.Approval("req1", RemoteProtocol.SICKO_MODE_MINUTES), result)
+    }
+
+    @Test fun fifteenMinutesIsNotANotificationButton() {
+        val result = decode(RemoteProtocol.approvalBody("req1", 15), pending = "req1", pendingAt = now)
         assertTrue(result is Incoming.Rejected)
+    }
+
+    @Test fun notificationHasThreeButtons() {
+        assertEquals(3, RemoteProtocol.ALLOW_CHOICES.size)
     }
 
     @Test fun approvalWithNoOpenRequestIsRejected() {

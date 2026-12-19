@@ -22,6 +22,7 @@ _Last updated 2026-10-08._
 - 0.4.0: unlocking AppGate on a paired tablet asks the parent's phone first, with the PIN as backup;
   the recheck and remote connection pause while the screen is off; popups no longer hide a video
   playing underneath from the recheck.
+- 0.6.1: the request notification's buttons are 30 min, 60 min and Sicko Mode (15 min is phone-only).
 - 0.6.0: Sicko Mode on the phone grants exactly 4 hours; the extra 5 minutes apply to the 1-hour grant only.
 - 0.5.0: the update button says whether a newer version is out or AppGate is up to date.
 - 0.4.4: only the 1-hour grant includes 5 extra minutes to pick a show (65 min); 15 and 30 are exact.
