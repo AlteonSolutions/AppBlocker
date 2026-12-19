@@ -151,7 +151,8 @@ class RemoteProtocolTest {
     }
 
     @Test fun approvalForMinutesNotOfferedIsRejected() {
-        val result = decode(RemoteProtocol.approvalBody("req1", 240), pending = "req1", pendingAt = now)
+        // 2 hours is no button: the notification offers 30, 60 and Sicko Mode (4 hours).
+        val result = decode(RemoteProtocol.approvalBody("req1", 120), pending = "req1", pendingAt = now)
         assertTrue(result is Incoming.Rejected)
     }
 
